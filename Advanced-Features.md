@@ -8,9 +8,8 @@ Each initialized project includes a persistent memory file at `.github/instructi
 
 ### Organization
 
-Memory is divided into seven areas:
+Memory is divided into six areas:
 
-- Project Brief
 - Product Context
 - System Patterns
 - Tech Context

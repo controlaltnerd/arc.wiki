@@ -16,13 +16,14 @@ Each skill contains:
 
 ARC includes several skills out of the box in `.github/skills/`:
 
-- `adr` - Process for creating architectural decision records
-- `git-commit` - Workflow for creating semantic version commits
-- `git-branch` - Strategy for branching and branch naming
-- `git-push` - Process for pushing changes to remote
-- `memory` - Guidelines for managing persistent memory between sessions
-- `test-spec` - Guidelines for creating test specifications
-- `work-session` - Workflow for generating session documentation
+- `adr` - Create new architectural decision records
+- `create-skill` - Create new skills
+- `git-commit` - Create and manage git commits
+- `git-branch` - Create and manage git branches
+- `git-push` - Push changes to a remote repository
+- `memory` - Manage persistent memory between sessions
+- `test-spec` - Create and manage test specifications
+- `work-session` - Generate session documentation
 
 ## Skills vs. Other ARC Components
 
