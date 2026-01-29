@@ -18,11 +18,17 @@ The standards around agentic control are constantly evolving, and ARC will be fr
 
 ## Basic Installation
 
-ARC is installed into a project by copying the `src` directory into the root of your project and renaming it `ARC`, then prompting Copilot to initialize it. In existing projects, the seed agent will review all files and customize ARC according to the seed instructions. In new projects, the agent will work with you to customize ARC.
+ARC is installed into a project by copying this entire repository into the project and submitting the following prompt to Copilot:
+
+```plain
+Review SEED.md and carefully follow the instructions within it. Please refer any questions you have to me.
+```
+
+In existing projects, Copilot will review all files and customize ARC according to the seed instructions. In new projects, Copilot will work with you to customize ARC.
 
 ### Installation Steps
 
-1. Copy the `src` directory into the root of your project and rename it to `ARC`.
+1. Clone ARC repository into a folder named **ARC** at the root of your project.
 2. Update line 20 of `SEED.md` with the project/repository purpose.
 3. Review lines 22-28 of `SEED.md` and do ONE of the following to provide Copilot with instructions on project knowledge:
    - **Keep lines 22-24** - Good for a new project that already has written documentation specifying its scope and constraints
@@ -36,17 +42,9 @@ ARC is installed into a project by copying the `src` directory into the root of 
 
 5. When ARC has finished installation, review `.agentignore` and add any files there that you want agents to avoid reading. The purpose of this is primarily to focus an agent's attention, but in very large repositories or repositories in which an agent has generated a large amount of documentation, the purpose of `.agentignore` can also be to avoid overflowing an LLM's context window, which causes hallucination.
 
-The agent will wait for you to confirm that you're satisfied with the installation and ask you for permission to clean up, deleting the install files.
-
 ### Manual Review
 
 Just as with any other output from an LLM, you should review the installation when it is complete. In VS Code, all files modified by Copilot are marked with a dot surrounded by a rounded square, and when you open one it will show diffs with red and green highlights, along with "Keep" and "Undo" buttons to the right of each diff. Review all customizations to make sure you're satisfied with the installation.
-
-Currently, ARC contains about 65 files that will get copied into your repository, mostly under the `.github` directory. Most of those files will be copied without modification, and you don't need to review them. The following files will be customized at installation and should be reviewed:
-
-- `AGENTS.md`
-- `SPEC.md`
-- `/docs/work-sessions/001-SEED-SUMMARY.md`
 
 ## Next Steps
 

@@ -16,14 +16,45 @@ Each skill contains:
 
 ARC includes several skills out of the box in `.github/skills/`:
 
-- `adr` - Create new architectural decision records
-- `create-skill` - Create new skills
-- `git-commit` - Create and manage git commits
-- `git-branch` - Create and manage git branches
-- `git-push` - Push changes to a remote repository
-- `memory` - Manage persistent memory between sessions
-- `test-spec` - Create and manage test specifications
-- `work-session` - Generate session documentation
+- `arc-init` - Session initialization skill that gathers context at startup
+- `adr` - Process for creating architectural decision records
+- `git-commit` - Workflow for creating semantic version commits
+- `git-branch` - Strategy for branching and branch naming
+- `git-push` - Process for pushing changes to remote
+- `memory` - Guidelines for managing persistent memory between sessions
+- `test-spec` - Guidelines for creating test specifications
+- `work-session` - Workflow for generating session documentation
+
+#### The arc-init Skill
+
+The `arc-init` skill runs automatically at the start of each work session to establish consistent context. It performs several key initialization tasks:
+
+**Git Configuration**
+- Retrieves and verifies your git username and email
+- Identifies the current branch name
+- Locates the repository root directory
+- Validates git configuration completeness
+
+**Dependency Management**
+- Scans all skills in the project for Python dependencies
+- Automatically checks if required packages are installed
+- Installs missing dependencies from skill requirements
+- Ensures agents have necessary tools available from the start
+
+**Branch Status Reporting**
+- Reports whether the current branch is synced with remote
+- Identifies four possible states:
+  - **Synced** - Branch is up-to-date with remote
+  - **Ahead** - Local commits not yet pushed
+  - **Behind** - Remote commits not yet pulled
+  - **Diverged** - Both local and remote have unique commits
+
+**Session Context Persistence**
+- Gathers and caches initialization data
+- Makes context available throughout the entire work session
+- Reduces redundant configuration checks during the session
+
+This skill ensures that every work session begins with consistent, verified context about the project environment and git status.
 
 ## Skills vs. Other ARC Components
 

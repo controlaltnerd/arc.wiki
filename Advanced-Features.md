@@ -4,24 +4,49 @@ Once you're comfortable with the basics of ARC, you can leverage other features 
 
 ## Persistent Memory
 
-Each initialized project includes a persistent memory file at `.github/instructions/memory.instructions.md` that agents reference across sessions.
+ARC maintains two separate instruction files that serve different purposes:
 
-### Organization
+### Shared Project Memory (`memory.instructions.md`)
 
-Memory is divided into six areas:
+Each initialized project includes a persistent memory file at `.github/instructions/memory.instructions.md` that agents reference across sessions. This file contains **reusable project knowledge** that should be shared across the entire team.
 
-- Product Context
-- System Patterns
-- Tech Context
-- Active Context
-- Progress
-- User Preferences
+#### What Goes in Memory
+- **Product Context** - Why the project exists, problems it solves, user experience goals
+- **System Patterns** - Architecture decisions, design patterns, component relationships
+- **Tech Context** - Technologies used, technical constraints, dependencies
+- **Test Strategy** - Testing approach, frameworks used, coverage expectations, quality standards
 
-### Using Memory
+#### Using Memory
 
-Agents automatically retrieve their memory at the start of each session and update it after major work is completed.
+Agents automatically retrieve their memory at the start of each session and update it after major work is completed. You can also use the `/remember` prompt to have an agent update the memory with specific information:
 
-You can also use the `/remember` prompt (detailed below) to have an agent update the memory with specific information. This creates an knowledge base directly in the repository that grows with your project.
+```
+/remember The authentication system uses JWT tokens with a 24-hour expiration
+```
+
+This creates a shared knowledge base directly in the repository that grows with your project.
+
+**Important**: `memory.instructions.md` **SHOULD be committed** to version control so all team members have access to the same project knowledge.
+
+### Local User Settings (`user-settings.instructions.md`)
+
+Each user maintains a local-only file at `.github/instructions/user-settings.instructions.md` that contains **personal preferences** specific to that individual.
+
+Different team members have different preferences and work styles. A single person might prefer Autonomous mode because they understand ARC deeply, while another team member might prefer Orchestrated mode to learn how ARC works.
+
+#### What Goes in User Settings
+- **Work Mode** - Autonomous, Supervised, or Orchestrated (personal preference)
+- **Personal Preferences** - Editor settings, naming conventions, preferred tools
+- **Feature Toggles** - Individual feature preferences
+
+#### Managing User Settings Properly
+
+Each developer should:
+
+1. **Maintain a local copy** - Keep your own `user-settings.instructions.md` file
+2. **Never commit** - Ensure this file is in `.gitignore` to prevent accidental commits
+3. **Customize freely** - Adjust work mode, preferences, and toggles without affecting teammates
+4. **Keep memory separate** - Remember that `memory.instructions.md` is the shared file—use that for team knowledge
 
 ## Skills System
 

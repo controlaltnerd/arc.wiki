@@ -3,7 +3,7 @@
 ## Getting Started
 - [[Home]]
 - [[Getting Started]]
-- [[Why ARC]]
+- [[Why ARC?]]
 
 ## Understanding ARC
 - [[How ARC Works]]

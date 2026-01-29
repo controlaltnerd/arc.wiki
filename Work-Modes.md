@@ -55,7 +55,15 @@ Orchestrated agents give you maximum control, where every agent transition requi
 
 At the start of each work session, the Coordinator informs you of the current work mode and asks if you'd like to continue, switch modes, or learn more about the available options.
 
-The work mode preference is stored in memory between sessions, so your choice persists. You can also explicitly request a mode change at any time during an active session.
+You can also explicitly request a mode change at any time during an active session.
+
+## Work Mode Storage and Team Coordination
+
+Your work mode preference is stored in `.github/instructions/user-settings.instructions.md`, which is **local to your machine and should never be committed** to version control.
+
+If work mode were stored in version control, team members with different settings would constantly override each other's preferences, creating merge conflicts and wasting tokens on configuration corrections.
+
+**Only allow this file to enter version control if you are the only one who uses ARC in your repository.**
 
 ## Choosing Your Mode
 

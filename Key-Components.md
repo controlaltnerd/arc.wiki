@@ -12,7 +12,9 @@ ARC is divided into various components to control various aspects of agent behav
 | `ROADMAP.md` | Manages planned work items organized by priority and status. | `/` |
 | `copilot-instructions.md` | Bootstrap instructions for agents entering the repository. Defines core behavioral standards. | `.github/` |
 | `*.agent.md` | Contains individual agent roles with their responsibilities and expertise areas. | `.github/agents/` |
-| `*.instructions.md` | Contains context-dependent rules for agents to follow, as well as a persistent memory file. | `.github/instructions/` |
+| `memory.instructions.md` | Persistent project knowledge and shared context that should be committed to version control. | `.github/instructions/` |
+| `user-settings.instructions.md` | Personal preferences and work mode choices for individual developers (local-only, NOT committed). | `.github/instructions/` |
+| `*.instructions.md` | Context-dependent rules for agents to follow in addition to the core instruction files. | `.github/instructions/` |
 | `*.prompt.md` | Reusable prompts for common agentic workflows. Can be invoked with `/` commands. | `.github/prompts/` |
 | `SKILL.md` | Portable, task-specific capabilities that agents load on-demand. Includes instructions, scripts, and supporting resources. | `.github/skills/*/` |
 | `adr-NNN-XYZ.md` | Architectural decision records for documenting major decisions within a project. | `docs/adr/` |

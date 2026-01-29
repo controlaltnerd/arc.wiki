@@ -16,7 +16,13 @@ An agent may also be limited in what it can do simply due to the lack of tooling
 
 ## Getting Started
 
-Installation is as easy as copying a single directory into your project and having Copilot initialize ARC. [Follow the steps here](Getting-Started.md) to get started.
+Once you have the ARC repository cloned to a dirctory named `ARC` at your project root, you can install it into your project with the following prompt:
+
+```plain
+Review SEED.md and carefully follow the instructions within it. Please refer any questions you have to me.
+```
+
+In existing projects, the seed agent will review all files and customize ARC according to the seed instructions. In new projects, the agent will work with you to customize ARC.
 
 After ARC is installed:
 
